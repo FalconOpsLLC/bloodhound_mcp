@@ -11,4 +11,4 @@ import os
 
 os.environ.setdefault("BLOODHOUND_DOMAIN", "test.bloodhound.local")
 os.environ.setdefault("BLOODHOUND_TOKEN_ID", "test-token-id")
-os.environ.setdefault("BLOODHOUND_TOKEN_KEY", "test-token-key-32-chars-minimum!!")
+os.environ.setdefault("BLOODHOUND_TOKEN_KEY", "dGVzdC10b2tlbi1rZXktMzItY2hhcnMtbWluaW11bSEh")  # base64-encoded

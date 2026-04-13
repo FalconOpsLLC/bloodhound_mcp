@@ -107,6 +107,8 @@ class BloodhoundBaseClient:
             Response from the API
         """
         # Digester is initialized with HMAC-SHA-256 using the token key as the HMAC digest key
+        # BH CE uses the base64-encoded token key string directly as the HMAC key
+        # (NOT base64-decoded to raw bytes — this is how the BH CE server validates signatures)
         digester = hmac.new(self.token_key.encode(), None, hashlib.sha256)
 
         # OperationKey - first link in signature chain (method + URI)

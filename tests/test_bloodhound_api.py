@@ -64,14 +64,14 @@ class TestBloodhoundBaseClient:
         client = BloodhoundBaseClient(
             domain="test.bloodhound.local",
             token_id="test_token_id",
-            token_key="test_token_key",
+            token_key="dGVzdF90b2tlbl9rZXk=",  # base64("test_token_key")
             port=8080,
             scheme="http"
         )
         
         assert client.domain == "test.bloodhound.local"
         assert client.token_id == "test_token_id"
-        assert client.token_key == "test_token_key"
+        assert client.token_key == "dGVzdF90b2tlbl9rZXk="  # stored as base64
         assert client.port == 8080
         assert client.scheme == "http"
 
@@ -96,7 +96,7 @@ class TestBloodhoundBaseClient:
         with pytest.raises(BloodhoundAuthError) as exc_info:
             BloodhoundBaseClient(
                 token_id="test_id",
-                token_key="test_key"
+                token_key="dGVzdF9rZXk="  # base64("test_key")
             )
         assert "domain" in str(exc_info.value).lower()
 
@@ -106,7 +106,7 @@ class TestBloodhoundBaseClient:
         with pytest.raises(BloodhoundAuthError) as exc_info:
             BloodhoundBaseClient(
                 domain="test.local",
-                token_key="test_key"
+                token_key="dGVzdF9rZXk="  # base64("test_key")
             )
         assert "token id" in str(exc_info.value).lower()
 
@@ -125,7 +125,7 @@ class TestBloodhoundBaseClient:
         client = BloodhoundBaseClient(
             domain="test.local",
             token_id="id",
-            token_key="key"
+            token_key="a2V5"  # base64("key")
         )
         
         url = client._format_url("/api/v2/domains")
@@ -137,7 +137,7 @@ class TestBloodhoundBaseClient:
         client = BloodhoundBaseClient(
             domain="test.local",
             token_id="id",
-            token_key="key"
+            token_key="a2V5"  # base64("key")
         )
         
         url = client._format_url("api/v2/domains")
@@ -149,7 +149,7 @@ class TestBloodhoundBaseClient:
         client = BloodhoundBaseClient(
             domain="test.local",
             token_id="id",
-            token_key="key",
+            token_key="a2V5",  # base64("key")
             port=8080,
             scheme="http"
         )
@@ -169,7 +169,7 @@ class TestBloodhoundBaseClient:
         client = BloodhoundBaseClient(
             domain="test.local",
             token_id="test_id",
-            token_key="test_key"
+            token_key="dGVzdF9rZXk="  # base64("test_key")
         )
         
         with patch('datetime.datetime') as mock_datetime:
@@ -202,7 +202,7 @@ class TestBloodhoundBaseClient:
         client = BloodhoundBaseClient(
             domain="test.local",
             token_id="test_id",
-            token_key="test_key"
+            token_key="dGVzdF9rZXk="  # base64("test_key")
         )
         
         body_data = b'{"test": "data"}'
@@ -220,7 +220,7 @@ class TestBloodhoundBaseClient:
         client = BloodhoundBaseClient(
             domain="test.local",
             token_id="test_id",
-            token_key="test_key"
+            token_key="dGVzdF9rZXk="  # base64("test_key")
         )
         
         with pytest.raises(BloodhoundConnectionError) as exc_info:
@@ -240,7 +240,7 @@ class TestBloodhoundBaseClient:
         client = BloodhoundBaseClient(
             domain="test.local",
             token_id="test_id",
-            token_key="test_key"
+            token_key="dGVzdF9rZXk="  # base64("test_key")
         )
         
         params = {"limit": 100, "skip": 0}
@@ -271,7 +271,7 @@ class TestBloodhoundBaseClient:
         client = BloodhoundBaseClient(
             domain="test.local",
             token_id="test_id",
-            token_key="test_key"
+            token_key="dGVzdF9rZXk="  # base64("test_key")
         )
         
         with pytest.raises(BloodhoundAPIError) as exc_info:
@@ -294,7 +294,7 @@ class TestBloodhoundBaseClient:
         client = BloodhoundBaseClient(
             domain="test.local",
             token_id="test_id",
-            token_key="test_key"
+            token_key="dGVzdF9rZXk="  # base64("test_key")
         )
         
         with pytest.raises(BloodhoundAPIError) as exc_info:
@@ -315,7 +315,7 @@ class TestBloodhoundBaseClient:
         client = BloodhoundBaseClient(
             domain="test.local",
             token_id="test_id",
-            token_key="test_key"
+            token_key="dGVzdF9rZXk="  # base64("test_key")
         )
         
         with pytest.raises(BloodhoundAPIError) as exc_info:
@@ -332,7 +332,7 @@ class TestBloodhoundAPI:
         api = BloodhoundAPI(
             domain="test.local",
             token_id="test_id",
-            token_key="test_key"
+            token_key="dGVzdF9rZXk="  # base64("test_key")
         )
         
         # Check that base client was created
@@ -358,7 +358,7 @@ class TestBloodhoundAPI:
         api = BloodhoundAPI(
             domain="test.local",
             token_id="test_id",
-            token_key="test_key"
+            token_key="dGVzdF9rZXk="  # base64("test_key")
         )
         
         result = api.test_connection()
@@ -373,7 +373,7 @@ class TestBloodhoundAPI:
         api = BloodhoundAPI(
             domain="test.local",
             token_id="test_id",
-            token_key="test_key"
+            token_key="dGVzdF9rZXk="  # base64("test_key")
         )
         
         result = api.test_connection()
@@ -387,7 +387,7 @@ class TestBloodhoundAPI:
         api = BloodhoundAPI(
             domain="test.local",
             token_id="test_id",
-            token_key="test_key"
+            token_key="dGVzdF9rZXk="  # base64("test_key")
         )
         
         result = api.get_self_info()
@@ -402,7 +402,7 @@ class TestBloodhoundAPI:
         api = BloodhoundAPI(
             domain="test.local",
             token_id="test_id",
-            token_key="test_key"
+            token_key="dGVzdF9rZXk="  # base64("test_key")
         )
         
         result = api.get_self_info()
@@ -1824,7 +1824,7 @@ class TestIntegration:
         client = BloodhoundBaseClient(
             domain="test.local",
             token_id="test_id",
-            token_key="test_key"
+            token_key="dGVzdF9rZXk="  # base64("test_key")
         )
         
         # Mock datetime to ensure consistent signatures
@@ -1836,8 +1836,8 @@ class TestIntegration:
             uri = "/api/v2/test"
             body = None
             
-            # Calculate expected signature manually
-            digester = hmac.new("test_key".encode(), None, hashlib.sha256)
+            # Calculate expected signature manually (token key string encoded to UTF-8 bytes)
+            digester = hmac.new("dGVzdF9rZXk=".encode(), None, hashlib.sha256)
             digester.update(f"{method}{uri}".encode())
             digester = hmac.new(digester.digest(), None, hashlib.sha256)
             digester.update("2023-01-01T12".encode())

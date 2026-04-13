@@ -44,7 +44,7 @@ class TestHTTPRequestFormation:
         client = BloodhoundBaseClient(
             domain="test.bloodhound.local",
             token_id="test_token_id",
-            token_key="test_token_key",
+            token_key="dGVzdF90b2tlbl9rZXk=",  # base64("test_token_key")
         )
 
         result = client.request("GET", "/api/v2/test")
@@ -87,7 +87,7 @@ class TestHTTPRequestFormation:
 
         # Create client and make request with parameters
         client = BloodhoundBaseClient(
-            domain="test.bloodhound.local", token_id="test_id", token_key="test_key"
+            domain="test.bloodhound.local", token_id="test_id", token_key="dGVzdF9rZXk="  # base64("test_key")
         )
 
         result = client.request(
@@ -117,7 +117,7 @@ class TestHTTPRequestFormation:
 
         # Create client and make POST request with data
         client = BloodhoundBaseClient(
-            domain="test.bloodhound.local", token_id="test_id", token_key="test_key"
+            domain="test.bloodhound.local", token_id="test_id", token_key="dGVzdF9rZXk="  # base64("test_key")
         )
 
         cypher_query = {"query": "MATCH (n) RETURN n LIMIT 10"}
@@ -149,7 +149,7 @@ class TestHTTPErrorHandling:
         )
 
         client = BloodhoundBaseClient(
-            domain="unreachable.domain.com", token_id="test_id", token_key="test_key"
+            domain="unreachable.domain.com", token_id="test_id", token_key="dGVzdF9rZXk="  # base64("test_key")
         )
 
         # This should raise a BloodhoundConnectionError
@@ -174,7 +174,7 @@ class TestHTTPErrorHandling:
         mock_request.return_value = mock_response
 
         client = BloodhoundBaseClient(
-            domain="test.domain.com", token_id="bad_token", token_key="bad_key"
+            domain="test.domain.com", token_id="bad_token", token_key="YmFkX2tleQ=="  # base64("bad_key")
         )
 
         # This should raise a BloodhoundAPIError
@@ -200,7 +200,7 @@ class TestHTTPErrorHandling:
         mock_request.return_value = mock_response
 
         client = BloodhoundBaseClient(
-            domain="test.domain.com", token_id="test_id", token_key="test_key"
+            domain="test.domain.com", token_id="test_id", token_key="dGVzdF9rZXk="  # base64("test_key")
         )
 
         with pytest.raises(BloodhoundAPIError) as exc_info:
@@ -242,7 +242,7 @@ class TestBloodhoundAPIClientMethods:
 
         # Act: Use the API client to get domains
         api = BloodhoundAPI(
-            domain="test.domain.com", token_id="test_id", token_key="test_key"
+            domain="test.domain.com", token_id="test_id", token_key="dGVzdF9rZXk="  # base64("test_key")
         )
 
         result = api.domains.get_all()
@@ -278,7 +278,7 @@ class TestBloodhoundAPIClientMethods:
 
         # Act: Search for a user
         api = BloodhoundAPI(
-            domain="test.domain.com", token_id="test_id", token_key="test_key"
+            domain="test.domain.com", token_id="test_id", token_key="dGVzdF9rZXk="  # base64("test_key")
         )
 
         result = api.domains.search_objects("admin", "User", limit=10)
@@ -328,7 +328,7 @@ class TestBloodhoundAPIClientMethods:
 
         # Act: Get users from a domain
         api = BloodhoundAPI(
-            domain="test.domain.com", token_id="test_id", token_key="test_key"
+            domain="test.domain.com", token_id="test_id", token_key="dGVzdF9rZXk="  # base64("test_key")
         )
 
         domain_id = "S-1-5-21-123456789-1234567890-123456789"
@@ -387,7 +387,7 @@ class TestOffensiveSecurityHTTPScenarios:
 
         # Act: Execute a Cypher query
         api = BloodhoundAPI(
-            domain="test.domain.com", token_id="test_id", token_key="test_key"
+            domain="test.domain.com", token_id="test_id", token_key="dGVzdF9rZXk="  # base64("test_key")
         )
 
         query = 'MATCH (g:Group) WHERE g.name =~ "(?i).*domain admins.*" RETURN g'
