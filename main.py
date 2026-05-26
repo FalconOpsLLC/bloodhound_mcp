@@ -718,7 +718,7 @@ def _cypher_run(query: str, include_properties: bool = True) -> str:
             return json.dumps(
                 {"success": False, "error_type": etype, "error": str(e), "hint": hint}
             )
-        if e.status_code > 500:
+        if e.status_code is not None and e.status_code > 500:
             return json.dumps(
                 {"success": False, "error_type": "server_error", "error": str(e)}
             )

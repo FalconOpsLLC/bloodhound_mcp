@@ -41,7 +41,7 @@ class BloodhoundAPIError(BloodhoundError):
     def __init__(self, message: str, response: requests.Response):
         super().__init__(message)
         self.response = response
-        self.status_code = response.status_code if response else None
+        self.status_code = response.status_code if response is not None else None
 
 
 class BloodhoundBaseClient:
@@ -1855,7 +1855,7 @@ class CypherClient:
                 # Retry rate limiting and server errors
                 last_exception = e
                 if attempt < max_retries and (
-                    e.status_code == 429 or e.status_code >= 500
+                    e.status_code == 429 or (e.status_code is not None and e.status_code >= 500)
                 ):
                     wait_time = 2**attempt
                     if e.status_code == 429:
